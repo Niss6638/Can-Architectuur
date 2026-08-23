@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex" />
+  <title>Atelier Meridiaan — Bewerken</title>
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Netlify Identity: regelt de login -->
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <script>
+    if (window.netlifyIdentity) {
+      window.netlifyIdentity.on("init", user => {
+        if (!user) {
+          window.netlifyIdentity.on("login", () => { document.location.href = "/admin/"; });
+        }
+      });
+    }
+  </script>
+  <!-- Decap CMS (opvolger van Netlify CMS) -->
+  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+</body>
+</html>
+
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+locale: "nl"
+
+collections:
+  - name: "site"
+    label: "Teksten (home, over ons, contact)"
+    files:
+      - file: "content/site.json"
+        label: "Site-teksten"
+        name: "site"
+        fields:
+          - { label: "Hero — label boven titel", name: "hero_eyebrow", widget: "string" }
+          - { label: "Hero — titel regel 1", name: "hero_titel_regel1", widget: "string" }
+          - { label: "Hero — titel regel 2", name: "hero_titel_regel2", widget: "string" }
+          - { label: "Hero — ondertekst", name: "hero_tekst", widget: "text" }
+          - { label: "Intro — titel", name: "intro_titel", widget: "string" }
+          - { label: "Intro — tekst", name: "intro_tekst", widget: "text" }
+          - { label: "Aanpak — titel", name: "aanpak_titel", widget: "string" }
+          - { label: "Aanpak — tekst", name: "aanpak_tekst", widget: "text" }
+          - { label: "Over ons — titel", name: "over_titel", widget: "string" }
+          - { label: "Over ons — tekst 1", name: "over_tekst_1", widget: "text" }
+          - { label: "Over ons — tekst 2", name: "over_tekst_2", widget: "text" }
+          - { label: "E-mailadres", name: "email", widget: "string" }
+          - { label: "Telefoonnummer", name: "telefoon", widget: "string" }
+          - { label: "Adres", name: "adres", widget: "string" }
+
+  - name: "diensten"
+    label: "Diensten"
+    files:
+      - file: "content/diensten.json"
+        label: "Dienstenlijst"
+        name: "diensten"
+        fields:
+          - label: "Diensten"
+            name: "items"
+            widget: "list"
+            summary: "{{titel}}"
+            fields:
+              - { label: "Nummer (01, 02, ...)", name: "nr", widget: "string" }
+              - { label: "Titel", name: "titel", widget: "string" }
+              - { label: "Omschrijving", name: "tekst", widget: "text" }
+
+  - name: "projecten"
+    label: "Projecten"
+    files:
+      - file: "content/projecten.json"
+        label: "Projectenlijst"
+        name: "projecten"
+        fields:
+          - label: "Projecten"
+            name: "items"
+            widget: "list"
+            summary: "{{titel}}"
+            fields:
+              - { label: "Categorie (bv. Nieuwbouw)", name: "tag", widget: "string" }
+              - { label: "Titel", name: "titel", widget: "string" }
+              - { label: "Beschrijving", name: "beschrijving", widget: "text" }
+              - { label: "Foto", name: "foto", widget: "image" }
+
+  - name: "blog"
+    label: "Blog"
+    files:
+      - file: "content/blog.json"
+        label: "Blogposts"
+        name: "blog"
+        fields:
+          - label: "Blogposts"
+            name: "items"
+            widget: "list"
+            summary: "{{titel}}"
+            fields:
+              - { label: "Datum (bv. 12.06.2026)", name: "datum", widget: "string" }
+              - { label: "Titel", name: "titel", widget: "string" }
+              - { label: "Samenvatting", name: "excerpt", widget: "text" }
+              - { label: "Foto", name: "foto", widget: "image" }
+
+  - name: "faq"
+    label: "Veelgestelde vragen"
+    files:
+      - file: "content/faq.json"
+        label: "FAQ-lijst"
+        name: "faq"
+        fields:
+          - label: "Vragen"
+            name: "items"
+            widget: "list"
+            summary: "{{vraag}}"
+            fields:
+              - { label: "Vraag", name: "vraag", widget: "string" }
+              - { label: "Antwoord", name: "antwoord", widget: "text" }
+
+{
+  "items": [
+    { "tag": "Nieuwbouw", "titel": "Woning De Linde", "beschrijving": "Energiezuinige eengezinswoning met E-peil 28, ontworpen en volledig begeleid van vergunning tot EPB-aangifte.", "foto": "images/project-1.jpg" },
+    { "tag": "Renovatie", "titel": "Herenhuis Kastanjelaan", "beschrijving": "Ingrijpende energetische renovatie van een pand uit de jaren '30, met nieuw ventilatiesysteem D.", "foto": "images/project-2.jpg" },
+    { "tag": "Uitbreiding", "titel": "Woning Meersveld", "beschrijving": "Volume-uitbreiding met aangepast ventilatieverslag en herberekening van het E-peil.", "foto": "images/project-3.jpg" }
+  ]
+}
+
+{
+  "items": [
+    { "datum": "12.06.2026", "titel": "Wat verandert er in de EPB-eisen?", "excerpt": "Een overzicht van de belangrijkste wijzigingen voor nieuwbouw en renovatie dit jaar.", "foto": "images/blog-1.jpg" },
+    { "datum": "03.05.2026", "titel": "Ventilatiesysteem D: wanneer de moeite waard?", "excerpt": "De voor- en nadelen van balansventilatie in een energiezuinige woning.", "foto": "images/blog-2.jpg" },
+    { "datum": "19.03.2026", "titel": "Van schetsontwerp naar vergunning", "excerpt": "De stappen van eerste idee tot goedgekeurde omgevingsvergunning.", "foto": "images/blog-3.jpg" }
+  ]
+}
+
+{
+  "items": [
+    { "nr": "01", "titel": "Architectuur", "tekst": "Ontwerp, vergunningsdossier en werfopvolging voor nieuwbouw en renovatie." },
+    { "nr": "02", "titel": "EPB-verslaggeving", "tekst": "Volledige EPB-aangifte en energieprestatiecertificaat, correct en tijdig ingediend." },
+    { "nr": "03", "titel": "Ventilatieverslaggeving", "tekst": "Ventilatieverslag A en C, afgestemd op het EPB-dossier en de ontwerpplannen." }
+  ]
+}
+
+{
+  "items": [
+    { "vraag": "Wat is het verschil tussen EPB- en ventilatieverslaggeving?", "antwoord": "EPB-verslaggeving berekent en bewaakt de energieprestatie van uw gebouw. Ventilatieverslaggeving toont aan dat het ventilatiesysteem correct is ontworpen (verslag A) en uitgevoerd (verslag C). Beide zijn verplicht bij nieuwbouw en ingrijpende renovatie." },
+    { "vraag": "Kan ik enkel EPB-verslaggeving afnemen, zonder architectuur?", "antwoord": "Ja. Onze drie diensten zijn los te combineren. Veel klanten schakelen ons enkel in voor EPB- of ventilatieverslaggeving, ook wanneer een andere architect het ontwerp doet." },
+    { "vraag": "Hoe lang duurt een EPB-dossier?", "antwoord": "De startverklaring dient voor de start van de werken ingediend te zijn. De definitieve aangifte volgt na oplevering. Wij begeleiden het volledige traject en bewaken de wettelijke termijnen." },
+    { "vraag": "Werken jullie in heel Vlaanderen?", "antwoord": "Ja, wij zijn actief in heel Vlaanderen. Voor werfopvolging bij architectuurprojecten geven we voorrang aan projecten binnen een redelijke reisafstand." },
+    { "vraag": "Wat kost een EPB- of ventilatieverslag?", "antwoord": "De kostprijs hangt af van het type project en de complexiteit. Neem contact op via het formulier voor een vrijblijvende offerte op maat." }
+  ]
+}
+
+{
+  "hero_eyebrow": "Architectuur · EPB · Ventilatie",
+  "hero_titel_regel1": "Van eerste schets",
+  "hero_titel_regel2": "tot goedgekeurd dossier",
+  "hero_tekst": "Atelier Meridiaan begeleidt uw project van ontwerp tot certificaat — architectuur, EPB- en ventilatieverslaggeving onder één dak.",
+  "intro_titel": "Wij zijn Atelier Meridiaan",
+  "intro_tekst": "Wij ontwerpen woningen en begeleiden dossiers waarin architectuur, energieprestatie en ventilatie geen aparte trajecten zijn, maar één geheel. Elk plan wordt getoetst aan wat het dossier nadien moet kunnen bewijzen — zo blijft de weg van schets naar vergunning kort.",
+  "aanpak_titel": "Eén team, één dossier, één aanspreekpunt.",
+  "aanpak_tekst": "In tegenstelling tot bureaus die ontwerp en verslaggeving apart behandelen, werken wij het van bij de eerste schets samen uit. Zo sluit uw architectuur naadloos aan op de EPB- en ventilatie-eisen, in plaats van er achteraf op afgestemd te moeten worden.",
+  "over_titel": "Architectuur die rekening houdt met het dossier",
+  "over_tekst_1": "Atelier Meridiaan is ontstaan vanuit een eenvoudige vaststelling: ontwerp en verslaggeving worden te vaak los van elkaar behandeld, met vertragingen en meerkost tot gevolg.",
+  "over_tekst_2": "Wij werken andersom. Elk ontwerp wordt vanaf de eerste schets afgetoetst aan de EPB- en ventilatie-eisen, zodat uw dossier soepel door de procedure gaat.",
+  "email": "info@ateliermeridiaan.be",
+  "telefoon": "+32 12 34 56 78",
+  "adres": "Voorbeeldstraat 1, 3600 Genk"
+}
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atelier Meridiaan — Architectuur, EPB &amp; Ventilatieverslaggeving</title>
+<meta name="description" content="Architectuur, EPB-verslaggeving en ventilatieverslaggeving. Eén aanspreekpunt van ontwerp tot certificaat.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Fraunces = editorial serif voor titels (zelfde sfeer als het referentievoorbeeld), Work Sans = body, IBM Plex Mono = labels -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,340;0,440;0,560;1,440&family=Work+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   1. STIJLVARIABELEN
+   ========================================================= */
+:root{
+  --wit:        #ffffff;
+  --wit-warm:   #f6f4ef;   /* warme, editoriale achtergrond zoals referentie */
+  --inkt:       #171614;
+  --inkt-zacht: #6b6862;
+  --lijn:       #e4e0d8;
+
+  --emerald:       #0b6e4f;
+  --emerald-hover: #0a5c42;
+  --emerald-tint:  #e6f2ec;
+
+  --serif: 'Fraunces', serif;
+  --tekst: 'Work Sans', sans-serif;
+  --mono:  'IBM Plex Mono', monospace;
+
+  --max: 1320px;
+}
+*{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; }
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
+}
+body{ font-family:var(--tekst); color:var(--inkt); background:var(--wit); line-height:1.6; -webkit-font-smoothing:antialiased; }
+h1,h2,h3,h4{ font-family:var(--serif); font-weight:440; line-height:1.08; letter-spacing:-.01em; }
+a{ color:inherit; text-decoration:none; }
+img{ max-width:100%; display:block; }
+ul{ list-style:none; }
+button{ font-family:inherit; cursor:pointer; border:none; background:none; }
+.wrap{ max-width:var(--max); margin:0 auto; padding:0 32px; }
+
+.eyebrow{
+  font-family:var(--mono); font-size:12px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--emerald); display:flex; align-items:center; gap:10px; margin-bottom:18px;
+}
+.eyebrow::before{ content:""; width:24px; height:1px; background:var(--emerald); display:inline-block; }
+
+.knop{
+  display:inline-flex; align-items:center; gap:10px;
+  font-family:var(--mono); font-size:12.5px; letter-spacing:.05em;
+  padding:15px 26px; border:1px solid var(--inkt); color:var(--inkt);
+  transition:background .3s ease, color .3s ease, border-color .3s ease;
+}
+.knop:hover{ background:var(--inkt); color:var(--wit); }
+.knop.--accent{ background:var(--emerald); border-color:var(--emerald); color:var(--wit); }
+.knop.--accent:hover{ background:var(--emerald-hover); border-color:var(--emerald-hover); }
+.knop.--wit{ border-color:rgba(255,255,255,.7); color:#fff; }
+.knop.--wit:hover{ background:#fff; color:var(--inkt); }
+
+.reveal{ opacity:0; transform:translateY(26px); transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal.in{ opacity:1; transform:translateY(0); }
+
+/* beeld-reveal: subtiele uitzoom bij het in beeld scrollen, los van de tekst-reveal */
+.foto-reveal{ opacity:0; transform:scale(1.09); transition:opacity 1s ease, transform 1.3s cubic-bezier(.16,1,.3,1); }
+.foto-reveal.in{ opacity:1; transform:scale(1); }
+
+/* gestaffelde vertraging voor rijen/kaarten die na elkaar verschijnen */
+.project-rij:nth-child(1){ transition-delay:0s; } .project-rij:nth-child(1) .foto-reveal{ transition-delay:.05s; }
+.project-rij:nth-child(2){ transition-delay:.08s; } .project-rij:nth-child(2) .foto-reveal{ transition-delay:.13s; }
+.project-rij:nth-child(3){ transition-delay:.16s; } .project-rij:nth-child(3) .foto-reveal{ transition-delay:.21s; }
+.blog-grid .blogpost:nth-child(1){ transition-delay:0s; }
+.blog-grid .blogpost:nth-child(2){ transition-delay:.1s; }
+.blog-grid .blogpost:nth-child(3){ transition-delay:.2s; }
+.faq-item:nth-child(1){ transition-delay:0s; }
+.faq-item:nth-child(2){ transition-delay:.06s; }
+.faq-item:nth-child(3){ transition-delay:.12s; }
+.faq-item:nth-child(4){ transition-delay:.18s; }
+.faq-item:nth-child(5){ transition-delay:.24s; }
+
+/* foto-placeholder: vervang de background-image inline-stijl door je eigen foto */
+.foto{
+  position:relative; overflow:hidden; background-size:cover; background-position:center;
+  background-color:var(--wit-warm);
+}
+.foto::after{ content:""; position:absolute; inset:0; }
+
+/* =========================================================
+   2. HEADER — minimale nav zoals referentie, hamburger rechts
+   ========================================================= */
+header{
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:26px 40px; mix-blend-mode:normal;
+  transition:background .35s ease, padding .35s ease, border-color .35s ease;
+  border-bottom:1px solid transparent;
+}
+header.gescrolld{ background:rgba(255,255,255,.92); backdrop-filter:blur(10px); padding:16px 40px; border-color:var(--lijn); }
+.logo{ font-family:var(--serif); font-weight:560; font-size:20px; letter-spacing:-.01em; color:#fff; transition:color .35s ease; }
+header.gescrolld .logo{ color:var(--inkt); }
+.menu-btn{
+  display:flex; align-items:center; gap:12px; font-family:var(--mono); font-size:12px;
+  letter-spacing:.12em; text-transform:uppercase; color:#fff; transition:color .35s ease;
+}
+header.gescrolld .menu-btn{ color:var(--inkt); }
+.menu-btn .staaf{ display:flex; flex-direction:column; gap:5px; width:24px; }
+.menu-btn .staaf span{ height:1.5px; background:currentColor; width:100%; transition:transform .3s ease; }
+
+/* volledig-scherm overlaymenu */
+.overlay-menu{
+  position:fixed; inset:0; z-index:300; background:var(--inkt); color:var(--wit);
+  display:flex; flex-direction:column; justify-content:center; padding:60px;
+  clip-path:circle(0px at calc(100% - 55px) 45px);
+  transition:clip-path .6s cubic-bezier(.65,0,.35,1);
+}
+.overlay-menu.open{ clip-path:circle(150% at calc(100% - 55px) 45px); }
+.overlay-menu nav{ display:flex; flex-direction:column; gap:6px; }
+.overlay-menu nav a{
+  font-family:var(--serif); font-size:clamp(34px,6vw,64px); font-weight:440;
+  color:#efece5; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12);
+  transition:color .25s ease, padding-left .25s ease;
+}
+.overlay-menu nav a:hover{ color:var(--emerald); padding-left:14px; }
+.overlay-sluit{
+  position:absolute; top:32px; right:40px; color:#fff; font-family:var(--mono); font-size:12px;
+  letter-spacing:.12em; text-transform:uppercase; display:flex; align-items:center; gap:10px;
+}
+.overlay-onder{ margin-top:50px; display:flex; gap:36px; flex-wrap:wrap; }
+.overlay-onder a{ font-family:var(--mono); font-size:13px; color:#c9c6bd; }
+.overlay-onder a:hover{ color:var(--emerald); }
+
+/* =========================================================
+   3. HERO — full-bleed beeld-slider met gecentreerd wordmerk
+   ========================================================= */
+.hero{ position:relative; height:100vh; min-height:640px; overflow:hidden; color:#fff; }
+.hero-slide{
+  position:absolute; inset:0; background-size:cover; background-position:center;
+  opacity:0; transition:opacity 1.6s ease;
+}
+.hero-slide.actief{ opacity:1; }
+.hero-slide::after{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(10,12,10,.35) 0%, rgba(10,12,10,.28) 45%, rgba(10,12,10,.62) 100%);
+}
+.hero-inhoud{
+  position:relative; z-index:2; height:100%; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; text-align:center; padding:0 24px;
+}
+.hero-inhoud .eyebrow{ color:#dfe8e2; justify-content:center; }
+.hero-inhoud .eyebrow::before{ background:#dfe8e2; }
+.hero-inhoud h1{ font-size:clamp(40px,7vw,88px); max-width:920px; }
+.hero-inhoud p{ margin-top:20px; max-width:460px; color:#e7e5de; font-size:17px; font-weight:300; }
+.hero-inhoud .acties{ margin-top:36px; display:flex; gap:16px; flex-wrap:wrap; justify-content:center; }
+.scroll-down{
+  position:absolute; bottom:34px; left:50%; transform:translateX(-50%); z-index:2;
+  display:flex; flex-direction:column; align-items:center; gap:10px;
+  font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#fff;
+}
+.scroll-down .lijn{ width:1px; height:34px; background:rgba(255,255,255,.6); position:relative; overflow:hidden; }
+.scroll-down .lijn::after{ content:""; position:absolute; top:-100%; left:0; width:100%; height:100%; background:#fff; animation:scrollLijn 2.2s ease-in-out infinite; }
+@keyframes scrollLijn{ 0%{ top:-100%; } 60%{ top:100%; } 100%{ top:100%; } }
+
+/* =========================================================
+   4. "WE ARE" — introtekst gecentreerd, ruim
+   ========================================================= */
+.intro{ padding:150px 0 120px; text-align:center; }
+.intro .wrap{ max-width:820px; }
+.intro h2{ font-size:clamp(30px,4.4vw,46px); margin-bottom:26px; }
+.intro p{ font-size:18px; color:var(--inkt-zacht); font-weight:300; }
+
+/* =========================================================
+   5. "HOW WE MAKE" — tekst + twee beelden, zoals referentie
+   ========================================================= */
+.aanpak{ padding:0 0 150px; }
+.aanpak-grid{ display:grid; grid-template-columns:.85fr 1.15fr; gap:60px; align-items:center; }
+.aanpak-tekst h2{ font-size:clamp(28px,3.8vw,40px); margin-bottom:22px; }
+.aanpak-tekst p{ color:var(--inkt-zacht); font-size:16.5px; margin-bottom:28px; max-width:440px; }
+.aanpak-beelden{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.aanpak-beelden .foto:first-child{ aspect-ratio:3/4; margin-top:56px; }
+.aanpak-beelden .foto:last-child{ aspect-ratio:3/4; }
+
+/* =========================================================
+   6. DIENSTEN — genummerde editoriale lijst i.p.v. kaarten
+   ========================================================= */
+.diensten{ padding:0 0 150px; }
+.diensten-kop{ display:flex; justify-content:space-between; align-items:flex-end; gap:30px; margin-bottom:60px; flex-wrap:wrap; }
+.diensten-kop h2{ font-size:clamp(30px,4.4vw,46px); max-width:520px; }
+.diensten-lijst{ border-top:1px solid var(--lijn); }
+.dienst-rij{
+  display:grid; grid-template-columns:90px 1fr 1fr 40px; gap:30px; align-items:center;
+  padding:38px 0; border-bottom:1px solid var(--lijn); transition:background .3s ease;
+}
+.dienst-rij:hover{ background:var(--wit-warm); }
+.dienst-rij .nr{ font-family:var(--mono); font-size:13px; color:var(--emerald); }
+.dienst-rij h3{ font-family:var(--serif); font-size:26px; font-weight:440; }
+.dienst-rij p{ color:var(--inkt-zacht); font-size:15px; }
+.dienst-rij .pijl{ font-size:20px; color:var(--emerald); justify-self:end; transition:transform .3s ease; }
+.dienst-rij:hover .pijl{ transform:translateX(6px); }
+@media (max-width:800px){
+  .dienst-rij{ grid-template-columns:50px 1fr 26px; }
+  .dienst-rij p{ display:none; }
+}
+
+/* =========================================================
+   7. PROJECTEN — afwisselende beeld/tekst-rijen, zoals "Our favourite"
+   ========================================================= */
+.projecten{ padding:0 0 150px; }
+.project-rij{
+  display:grid; grid-template-columns:1.2fr 1fr; gap:70px; align-items:center;
+  padding:70px 0; border-top:1px solid var(--lijn);
+}
+.project-rij:last-child{ border-bottom:1px solid var(--lijn); }
+.project-rij:nth-child(even){ direction:rtl; }
+.project-rij:nth-child(even) > *{ direction:ltr; }
+.project-rij .foto{ aspect-ratio:5/4; }
+.project-tekst .project-tag{ font-family:var(--mono); font-size:11.5px; color:var(--emerald); text-transform:uppercase; letter-spacing:.12em; }
+.project-tekst h3{ font-size:clamp(24px,3vw,34px); margin:14px 0 16px; }
+.project-tekst p{ color:var(--inkt-zacht); font-size:16px; max-width:420px; margin-bottom:22px; }
+.project-tekst a{ font-family:var(--mono); font-size:12.5px; color:var(--inkt); display:inline-flex; gap:8px; align-items:center; border-bottom:1px solid var(--inkt); padding-bottom:4px; }
+.project-tekst a:hover{ color:var(--emerald); border-color:var(--emerald); }
+
+/* =========================================================
+   8. OVER ONS
+   ========================================================= */
+.over-ons{ padding:0 0 150px; }
+.over-grid{ display:grid; grid-template-columns:.9fr 1.1fr; gap:70px; align-items:start; }
+.over-grid p{ color:var(--inkt-zacht); font-size:16.5px; margin-bottom:18px; max-width:460px; }
+.waarden{ display:flex; flex-direction:column; }
+.waarde{ display:grid; grid-template-columns:56px 1fr; gap:20px; padding:26px 0; border-top:1px solid var(--lijn); }
+.waarde:last-child{ border-bottom:1px solid var(--lijn); }
+.waarde .stip3{ font-family:var(--mono); font-size:12px; color:var(--emerald); }
+.waarde b{ font-family:var(--serif); font-size:19px; display:block; margin-bottom:4px; font-weight:440; }
+.waarde span{ color:var(--inkt-zacht); font-size:14.5px; }
+
+/* =========================================================
+   9. BLOG
+   ========================================================= */
+.blog{ padding:0 0 150px; background:var(--wit-warm); padding-top:130px; margin-bottom:-1px;}
+.blog-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:34px; }
+.blogpost .foto{ aspect-ratio:4/3; margin-bottom:22px; }
+.blogpost .datum{ font-family:var(--mono); font-size:12px; color:var(--inkt-zacht); }
+.blogpost h3{ font-size:20px; margin:10px 0; font-weight:440; }
+.blogpost p{ font-size:14.5px; color:var(--inkt-zacht); margin-bottom:14px; }
+.blogpost .lees{ font-family:var(--mono); font-size:12px; color:var(--emerald); }
+
+/* =========================================================
+   10. FAQ
+   ========================================================= */
+.faq{ padding:150px 0; }
+.faq .wrap{ max-width:860px; }
+.faq-item{ border-bottom:1px solid var(--lijn); }
+.faq-item:first-child{ border-top:1px solid var(--lijn); }
+.faq-vraag{ width:100%; display:flex; justify-content:space-between; align-items:center; gap:20px; padding:28px 0; text-align:left; font-family:var(--serif); font-size:19px; font-weight:440; }
+.faq-vraag .plus{ font-family:var(--mono); font-size:20px; color:var(--emerald); flex-shrink:0; transition:transform .3s ease; }
+.faq-item.open .faq-vraag .plus{ transform:rotate(45deg); }
+.faq-antwoord{ max-height:0; overflow:hidden; transition:max-height .4s ease; }
+.faq-antwoord p{ color:var(--inkt-zacht); font-size:15.5px; padding-bottom:28px; max-width:680px; }
+
+/* =========================================================
+   11. CONTACT CTA — grote full-bleed banner zoals "Searching for"
+   ========================================================= */
+.cta-banner{
+  position:relative; padding:170px 0; text-align:center; color:#fff; overflow:hidden;
+  background-size:cover; background-position:center;
+}
+.cta-banner::after{ content:""; position:absolute; inset:0; background:rgba(10,12,10,.6); }
+.cta-banner .binnen{ position:relative; z-index:2; }
+.cta-banner .eyebrow{ color:#dfe8e2; justify-content:center; }
+.cta-banner .eyebrow::before{ background:#dfe8e2; }
+.cta-banner h2{ font-size:clamp(32px,5vw,58px); max-width:760px; margin:0 auto 30px; }
+.cta-banner p.contactinfo{ font-family:var(--mono); font-size:15px; color:#e7e5de; margin-top:26px; }
+.cta-banner p.contactinfo a{ border-bottom:1px solid rgba(255,255,255,.4); }
+
+/* =========================================================
+   12. CONTACTFORMULIER
+   ========================================================= */
+.contact-form{ padding:150px 0; }
+.contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:80px; }
+.contact-grid h2{ font-size:clamp(28px,3.6vw,40px); margin-bottom:20px; }
+.form-rij{ display:flex; flex-direction:column; gap:6px; margin-bottom:24px; }
+.form-rij label{ font-family:var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.1em; color:var(--inkt-zacht); }
+.form-rij input, .form-rij textarea, .form-rij select{
+  border:none; border-bottom:1px solid var(--lijn); background:transparent;
+  padding:12px 2px; font-family:var(--tekst); font-size:16px; color:var(--inkt);
+  transition:border-color .25s ease;
+}
+.form-rij input:focus, .form-rij textarea:focus, .form-rij select:focus{ outline:none; border-color:var(--emerald); }
+.form-rij textarea{ resize:vertical; min-height:110px; }
+.contact-lijst .item{ padding:22px 0; border-top:1px solid var(--lijn); }
+.contact-lijst .item:last-child{ border-bottom:1px solid var(--lijn); }
+.contact-lijst .item span{ display:block; font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:var(--emerald); margin-bottom:8px; }
+.contact-lijst .item a, .contact-lijst .item div{ font-size:18px; font-family:var(--serif); }
+
+/* =========================================================
+   13. FOOTER — minimaal, zoals referentie
+   ========================================================= */
+footer{ background:var(--inkt); color:#c9c6bd; padding:60px 0 30px; }
+.footer-top{ display:flex; justify-content:space-between; align-items:center; padding-bottom:40px; border-bottom:1px solid #333; flex-wrap:wrap; gap:20px; }
+footer .logo{ color:#fff; }
+.footer-social{ display:flex; gap:22px; }
+.footer-social a{ font-family:var(--mono); font-size:12.5px; color:#c9c6bd; }
+.footer-social a:hover{ color:var(--emerald); }
+.footer-onder{ display:flex; justify-content:space-between; padding-top:24px; font-size:12.5px; color:#8b887f; flex-wrap:wrap; gap:12px; }
+.footer-onder a{ color:#8b887f; }
+.footer-onder a:hover{ color:var(--emerald); }
+.footer-links{ display:flex; gap:10px; flex-wrap:wrap; }
+.footer-links span{ color:#5a5750; }
+
+/* =========================================================
+   14. RESPONSIVE
+   ========================================================= */
+@media (max-width:980px){
+  .aanpak-grid{ grid-template-columns:1fr; }
+  .aanpak-beelden{ margin-top:20px; }
+  .over-grid{ grid-template-columns:1fr; }
+  .contact-grid{ grid-template-columns:1fr; }
+  .blog-grid{ grid-template-columns:1fr 1fr; }
+  .project-rij{ grid-template-columns:1fr; direction:ltr !important; }
+  .project-rij > *{ direction:ltr !important; }
+}
+@media (max-width:640px){
+  header{ padding:20px 22px; }
+  .overlay-menu{ padding:70px 30px; }
+  .blog-grid{ grid-template-columns:1fr; }
+  .intro, .aanpak, .diensten, .projecten, .over-ons, .faq, .contact-form{ padding-top:90px; padding-bottom:90px; }
+  .blog{ padding-top:90px; padding-bottom:90px; }
+  .dienst-rij{ grid-template-columns:40px 1fr 24px; padding:28px 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+<header id="header">
+  <a href="#home" class="logo">Atelier Meridiaan</a>
+  <button class="menu-btn" id="menuBtn">
+    Menu
+    <span class="staaf"><span></span><span></span></span>
+  </button>
+</header>
+
+<div class="overlay-menu" id="overlayMenu">
+  <button class="overlay-sluit" id="overlaySluit">Sluiten &times;</button>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#diensten">Diensten</a>
+    <a href="#projecten">Projecten</a>
+    <a href="#over-ons">Over ons</a>
+    <a href="#blog">Blog</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="overlay-onder">
+    <a href="mailto:info@ateliermeridiaan.be" class="js-email">info@ateliermeridiaan.be</a>
+    <a href="tel:+3212345678" class="js-tel-href js-tel-text">+32 12 34 56 78</a>
+  </div>
+</div>
+
+<!-- =========================================================
+     HERO — vervang de drie achtergrondkleuren hieronder door
+     eigen foto's: style="background-image:url('jouw-foto.jpg')"
+========================================================= -->
+<section class="hero" id="home">
+  <div class="hero-slide actief" style="background-image:url('images/hero-1.jpg');"></div>
+  <div class="hero-slide" style="background-image:url('images/hero-2.jpg');"></div>
+  <div class="hero-slide" style="background-image:url('images/hero-3.jpg');"></div>
+  <div class="hero-inhoud">
+    <span class="eyebrow" id="txt-hero-eyebrow">Architectuur &middot; EPB &middot; Ventilatie</span>
+    <h1 class="reveal in"><span id="txt-hero-regel1">Van eerste schets</span><br><span id="txt-hero-regel2">tot goedgekeurd dossier</span></h1>
+    <p class="reveal in" id="txt-hero-tekst">Atelier Meridiaan begeleidt uw project van ontwerp tot certificaat — architectuur, EPB- en ventilatieverslaggeving onder één dak.</p>
+    <div class="acties reveal in">
+      <a href="#contact" class="knop --accent">Plan een gesprek</a>
+      <a href="#projecten" class="knop --wit">Bekijk projecten</a>
+    </div>
+  </div>
+  <a href="#intro" class="scroll-down"><span>Scroll</span><span class="lijn"></span></a>
+</section>
+
+<!-- =========================================================
+     WE ARE
+========================================================= -->
+<section class="intro" id="intro">
+  <div class="wrap reveal">
+    <h2 id="txt-intro-titel">Wij zijn Atelier Meridiaan</h2>
+    <p id="txt-intro-tekst">
+      Wij ontwerpen woningen en begeleiden dossiers waarin architectuur, energieprestatie en
+      ventilatie geen aparte trajecten zijn, maar één geheel. Elk plan wordt getoetst aan wat
+      het dossier nadien moet kunnen bewijzen — zo blijft de weg van schets naar vergunning kort.
+    </p>
+  </div>
+</section>
+
+<!-- =========================================================
+     HOW WE MAKE
+========================================================= -->
+<section class="aanpak">
+  <div class="wrap aanpak-grid">
+    <div class="aanpak-tekst reveal">
+      <span class="eyebrow">Onze aanpak</span>
+      <h2 id="txt-aanpak-titel">Eén team, één dossier, één aanspreekpunt.</h2>
+      <p id="txt-aanpak-tekst">In tegenstelling tot bureaus die ontwerp en verslaggeving apart behandelen, werken wij het van bij de eerste schets samen uit. Zo sluit uw architectuur naadloos aan op de EPB- en ventilatie-eisen, in plaats van er achteraf op afgestemd te moeten worden.</p>
+      <a href="#over-ons" class="knop">Onze werkwijze</a>
+    </div>
+    <div class="aanpak-beelden reveal">
+      <div class="foto foto-reveal" style="background-image:url('images/aanpak-1.jpg');"></div>
+      <div class="foto foto-reveal" style="background-image:url('images/aanpak-2.jpg');"></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     DIENSTEN
+========================================================= -->
+<section id="diensten" class="diensten">
+  <div class="wrap">
+    <div class="diensten-kop reveal">
+      <h2>Drie disciplines, <br>onder één dak.</h2>
+      <p style="max-width:340px; color:var(--inkt-zacht); font-size:15.5px;">Ontwerp en verslaggeving worden bij ons gelijktijdig uitgewerkt, niet na elkaar.</p>
+    </div>
+    <div class="diensten-lijst reveal" id="dienstenLijst"></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     PROJECTEN — afwisselende rijen
+========================================================= -->
+<section id="projecten" class="projecten">
+  <div class="wrap">
+    <div class="sectie-kop reveal" style="margin-bottom:20px;">
+      <span class="eyebrow">Projecten</span>
+      <h2 style="font-size:clamp(30px,4.4vw,46px); max-width:560px;">Een selectie van ons werk</h2>
+    </div>
+    <div id="projectenLijst"></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     OVER ONS
+========================================================= -->
+<section id="over-ons" class="over-ons">
+  <div class="wrap over-grid">
+    <div class="reveal">
+      <span class="eyebrow">Over ons</span>
+      <h2 id="txt-over-titel" style="font-size:clamp(28px,3.8vw,40px); margin-bottom:20px;">Architectuur die rekening houdt met het dossier</h2>
+      <p id="txt-over-tekst1">Atelier Meridiaan is ontstaan vanuit een eenvoudige vaststelling: ontwerp en verslaggeving worden te vaak los van elkaar behandeld, met vertragingen en meerkost tot gevolg.</p>
+      <p id="txt-over-tekst2">Wij werken andersom. Elk ontwerp wordt vanaf de eerste schets afgetoetst aan de EPB- en ventilatie-eisen, zodat uw dossier soepel door de procedure gaat.</p>
+      <a href="#contact" class="knop" style="margin-top:10px;">Maak kennis</a>
+    </div>
+    <div class="waarden reveal">
+      <div class="waarde"><span class="stip3">01</span><div><b>Eén aanspreekpunt</b><span>Geen versnippering tussen architect, EPB- en ventilatieverslaggever.</span></div></div>
+      <div class="waarde"><span class="stip3">02</span><div><b>Transparante planning</b><span>Duidelijke timing per fase, van schetsontwerp tot oplevering.</span></div></div>
+      <div class="waarde"><span class="stip3">03</span><div><b>Erkend verslaggever</b><span>Erkend voor EPB- en ventilatieverslaggeving in het Vlaams Gewest.</span></div></div>
+      <div class="waarde"><span class="stip3">04</span><div><b>Lokale kennis</b><span>Vertrouwd met de reglementering en procedures van uw gemeente.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     BLOG
+========================================================= -->
+<section id="blog" class="blog">
+  <div class="wrap">
+    <div class="sectie-kop reveal" style="margin-bottom:60px;">
+      <span class="eyebrow">Blog</span>
+      <h2 style="font-size:clamp(28px,3.8vw,40px);">Inzichten &amp; nieuws</h2>
+    </div>
+    <div class="blog-grid" id="blogGrid"></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     FAQ
+========================================================= -->
+<section id="faq" class="faq">
+  <div class="wrap">
+    <div class="sectie-kop reveal" style="margin-bottom:50px;">
+      <span class="eyebrow">Veelgestelde vragen</span>
+      <h2 style="font-size:clamp(28px,3.8vw,40px);">Vragen? Wij hebben het antwoord.</h2>
+    </div>
+    <div id="faqLijst"></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     CONTACT CTA BANNER
+========================================================= -->
+<section class="cta-banner" style="background:linear-gradient(155deg,#0f2a20,#0b6e4f 55%,#0a1a14);">
+  <div class="wrap binnen reveal">
+    <span class="eyebrow">Op zoek naar</span>
+    <h2>Een team dat ontwerp én dossier tot een goed einde brengt.</h2>
+    <a href="#contact-form" class="knop --wit">Contacteer ons</a>
+    <p class="contactinfo"><a href="mailto:info@ateliermeridiaan.be" class="js-email">info@ateliermeridiaan.be</a> &nbsp;&middot;&nbsp; <a href="tel:+3212345678" class="js-tel-href js-tel-text">+32 12 34 56 78</a></p>
+  </div>
+</section>
+
+<!-- =========================================================
+     CONTACTFORMULIER
+========================================================= -->
+<section id="contact" class="contact-form">
+  <div class="wrap contact-grid" id="contact-form">
+    <div class="reveal">
+      <span class="eyebrow">Contact</span>
+      <h2>Vertel ons over uw project</h2>
+      <p style="color:var(--inkt-zacht); margin-bottom:30px; max-width:420px;">We reageren doorgaans binnen 48 uur.</p>
+
+      <!-- Vervang de action-URL door een gratis Formspree-endpoint (formspree.io) -->
+      <form action="https://formspree.io/f/JOUW-FORM-ID" method="POST">
+        <div class="form-rij"><label for="naam">Naam</label><input type="text" id="naam" name="naam" required></div>
+        <div class="form-rij"><label for="email">E-mailadres</label><input type="email" id="email" name="email" required></div>
+        <div class="form-rij">
+          <label for="dienst">Onderwerp</label>
+          <select id="dienst" name="dienst">
+            <option>Architectuur</option>
+            <option>EPB-verslaggeving</option>
+            <option>Ventilatieverslaggeving</option>
+            <option>Anders</option>
+          </select>
+        </div>
+        <div class="form-rij"><label for="bericht">Bericht</label><textarea id="bericht" name="bericht" required></textarea></div>
+        <button type="submit" class="knop --accent">Verstuur bericht</button>
+      </form>
+    </div>
+    <div class="reveal">
+      <div class="contact-lijst">
+        <div class="item"><span>E-mail</span><a href="mailto:info@ateliermeridiaan.be" class="js-email">info@ateliermeridiaan.be</a></div>
+        <div class="item"><span>Telefoon</span><a href="tel:+3212345678" class="js-tel-href js-tel-text">+32 12 34 56 78</a></div>
+        <div class="item"><span>Kantoor</span><div class="js-adres">Voorbeeldstraat 1, 3600 Genk</div></div>
+        <div class="item"><span>Openingsuren</span><div>Ma–vr, 9:00–17:00</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <a href="#home" class="logo">Atelier Meridiaan</a>
+      <div class="footer-social">
+        <a href="#">LinkedIn</a>
+        <a href="#">Instagram</a>
+        <a href="#home" id="terugBoven">Terug naar boven &uarr;</a>
+      </div>
+    </div>
+    <div class="footer-onder">
+      <div class="footer-links">
+        <a href="#">Algemene voorwaarden</a>
+        <span>&ndash;</span>
+        <a href="#">Cookiebeleid</a>
+        <span>&ndash;</span>
+        <a href="#">Privacybeleid</a>
+        <span>&ndash;</span>
+        <a href="#faq">FAQ</a>
+      </div>
+      <span>Alle rechten voorbehouden &ndash; <span id="jaar"></span> Atelier Meridiaan</span>
+    </div>
+  </div>
+</footer>
+
+<!-- =========================================================
+     INHOUD BEWERKEN
+     Pas de arrays hieronder aan om diensten, projecten,
+     blogposts of FAQ toe te voegen, te wijzigen of te verwijderen.
+========================================================= -->
+<script>
+/* Standaardinhoud — wordt gebruikt zolang er geen /content/*.json bestanden
+   opgehaald kunnen worden (bv. bij lokaal openen via dubbelklik). Zodra de
+   site online staat, overschrijft de inhoud uit de content-map dit automatisch. */
+const STANDAARD = {
+  diensten: [
+    { nr:"01", titel:"Architectuur", tekst:"Ontwerp, vergunningsdossier en werfopvolging voor nieuwbouw en renovatie." },
+    { nr:"02", titel:"EPB-verslaggeving", tekst:"Volledige EPB-aangifte en energieprestatiecertificaat, correct en tijdig ingediend." },
+    { nr:"03", titel:"Ventilatieverslaggeving", tekst:"Ventilatieverslag A en C, afgestemd op het EPB-dossier en de ontwerpplannen." }
+  ],
+  projecten: [
+    { tag:"Nieuwbouw", titel:"Woning De Linde", beschrijving:"Energiezuinige eengezinswoning met E-peil 28, ontworpen en volledig begeleid van vergunning tot EPB-aangifte.", foto:"images/project-1.jpg" },
+    { tag:"Renovatie", titel:"Herenhuis Kastanjelaan", beschrijving:"Ingrijpende energetische renovatie van een pand uit de jaren '30, met nieuw ventilatiesysteem D.", foto:"images/project-2.jpg" },
+    { tag:"Uitbreiding", titel:"Woning Meersveld", beschrijving:"Volume-uitbreiding met aangepast ventilatieverslag en herberekening van het E-peil.", foto:"images/project-3.jpg" }
+  ],
+  blog: [
+    { datum:"12.06.2026", titel:"Wat verandert er in de EPB-eisen?", excerpt:"Een overzicht van de belangrijkste wijzigingen voor nieuwbouw en renovatie dit jaar.", foto:"images/blog-1.jpg" },
+    { datum:"03.05.2026", titel:"Ventilatiesysteem D: wanneer de moeite waard?", excerpt:"De voor- en nadelen van balansventilatie in een energiezuinige woning.", foto:"images/blog-2.jpg" },
+    { datum:"19.03.2026", titel:"Van schetsontwerp naar vergunning", excerpt:"De stappen van eerste idee tot goedgekeurde omgevingsvergunning.", foto:"images/blog-3.jpg" }
+  ],
+  faq: [
+    { vraag:"Wat is het verschil tussen EPB- en ventilatieverslaggeving?", antwoord:"EPB-verslaggeving berekent en bewaakt de energieprestatie van uw gebouw. Ventilatieverslaggeving toont aan dat het ventilatiesysteem correct is ontworpen (verslag A) en uitgevoerd (verslag C). Beide zijn verplicht bij nieuwbouw en ingrijpende renovatie." },
+    { vraag:"Kan ik enkel EPB-verslaggeving afnemen, zonder architectuur?", antwoord:"Ja. Onze drie diensten zijn los te combineren. Veel klanten schakelen ons enkel in voor EPB- of ventilatieverslaggeving, ook wanneer een andere architect het ontwerp doet." },
+    { vraag:"Hoe lang duurt een EPB-dossier?", antwoord:"De startverklaring dient voor de start van de werken ingediend te zijn. De definitieve aangifte volgt na oplevering. Wij begeleiden het volledige traject en bewaken de wettelijke termijnen." },
+    { vraag:"Werken jullie in heel Vlaanderen?", antwoord:"Ja, wij zijn actief in heel Vlaanderen. Voor werfopvolging bij architectuurprojecten geven we voorrang aan projecten binnen een redelijke reisafstand." },
+    { vraag:"Wat kost een EPB- of ventilatieverslag?", antwoord:"De kostprijs hangt af van het type project en de complexiteit. Neem contact op via het formulier voor een vrijblijvende offerte op maat." }
+  ]
+};
+
+/* Probeert een content/*.json bestand op te halen; geeft null terug als dat niet lukt
+   (bv. lokaal geopend bestand, of het bestand bestaat nog niet). */
+async function haalOp(pad){
+  try{
+    const res = await fetch(pad, { cache: 'no-store' });
+    if (!res.ok) return null;
+    return await res.json();
+  }catch(e){ return null; }
+}
+
+function zetTekst(id, waarde){
+  const el = document.getElementById(id);
+  if (el && waarde) el.textContent = waarde;
+}
+
+async function bouwPagina(){
+  const [site, diensten, projecten, blog, faq] = await Promise.all([
+    haalOp('content/site.json'),
+    haalOp('content/diensten.json'),
+    haalOp('content/projecten.json'),
+    haalOp('content/blog.json'),
+    haalOp('content/faq.json')
+  ]);
+
+  /* --- teksten van site.json toepassen --- */
+  if (site){
+    zetTekst('txt-hero-eyebrow', site.hero_eyebrow);
+    zetTekst('txt-hero-regel1', site.hero_titel_regel1);
+    zetTekst('txt-hero-regel2', site.hero_titel_regel2);
+    zetTekst('txt-hero-tekst', site.hero_tekst);
+    zetTekst('txt-intro-titel', site.intro_titel);
+    zetTekst('txt-intro-tekst', site.intro_tekst);
+    zetTekst('txt-aanpak-titel', site.aanpak_titel);
+    zetTekst('txt-aanpak-tekst', site.aanpak_tekst);
+    zetTekst('txt-over-titel', site.over_titel);
+    zetTekst('txt-over-tekst1', site.over_tekst_1);
+    zetTekst('txt-over-tekst2', site.over_tekst_2);
+    if (site.email){
+      document.querySelectorAll('.js-email').forEach(el => { el.textContent = site.email; el.href = 'mailto:' + site.email; });
+    }
+    if (site.telefoon){
+      document.querySelectorAll('.js-tel-text').forEach(el => el.textContent = site.telefoon);
+      document.querySelectorAll('.js-tel-href').forEach(el => el.href = 'tel:' + site.telefoon.replace(/\s+/g,''));
+    }
+    if (site.adres){
+      document.querySelectorAll('.js-adres').forEach(el => el.textContent = site.adres);
+    }
+  }
+
+  const D = (diensten && diensten.items) ? diensten.items : STANDAARD.diensten;
+  const P = (projecten && projecten.items) ? projecten.items : STANDAARD.projecten;
+  const B = (blog && blog.items) ? blog.items : STANDAARD.blog;
+  const F = (faq && faq.items) ? faq.items : STANDAARD.faq;
+
+  /* ---------- Diensten ---------- */
+  const dienstenLijst = document.getElementById('dienstenLijst');
+  D.forEach(d => {
+    dienstenLijst.innerHTML += `
+      <a href="#contact" class="dienst-rij">
+        <span class="nr">${d.nr}</span>
+        <h3>${d.titel}</h3>
+        <p>${d.tekst}</p>
+        <span class="pijl">&rarr;</span>
+      </a>`;
+  });
+
+  /* ---------- Projecten (afwisselend) ---------- */
+  const projectenLijst = document.getElementById('projectenLijst');
+  P.forEach(p => {
+    projectenLijst.innerHTML += `
+      <article class="project-rij reveal">
+        <div class="foto foto-reveal" style="background-image:url('${p.foto}');"></div>
+        <div class="project-tekst">
+          <span class="project-tag">${p.tag}</span>
+          <h3>${p.titel}</h3>
+          <p>${p.beschrijving}</p>
+          <a href="#contact">Bespreek een gelijkaardig project &rarr;</a>
+        </div>
+      </article>`;
+  });
+
+  /* ---------- Blog ---------- */
+  const blogGrid = document.getElementById('blogGrid');
+  B.forEach(b => {
+    blogGrid.innerHTML += `
+      <article class="blogpost reveal">
+        <div class="foto foto-reveal" style="background-image:url('${b.foto}');"></div>
+        <span class="datum">${b.datum}</span>
+        <h3>${b.titel}</h3>
+        <p>${b.excerpt}</p>
+        <a href="#" class="lees">Lees meer &rarr;</a>
+      </article>`;
+  });
+
+  /* ---------- FAQ ---------- */
+  const faqLijst = document.getElementById('faqLijst');
+  F.forEach(f => {
+    faqLijst.innerHTML += `
+      <div class="faq-item reveal">
+        <button class="faq-vraag" aria-expanded="false">${f.vraag}<span class="plus">+</span></button>
+        <div class="faq-antwoord"><p>${f.antwoord}</p></div>
+      </div>`;
+  });
+  faqLijst.querySelectorAll('.faq-item').forEach(item => {
+    const btn = item.querySelector('.faq-vraag');
+    const antwoord = item.querySelector('.faq-antwoord');
+    btn.addEventListener('click', () => {
+      const openNu = item.classList.contains('open');
+      faqLijst.querySelectorAll('.faq-item').forEach(other => {
+        other.classList.remove('open');
+        other.querySelector('.faq-antwoord').style.maxHeight = null;
+        other.querySelector('.faq-vraag').setAttribute('aria-expanded','false');
+      });
+      if (!openNu){
+        item.classList.add('open');
+        antwoord.style.maxHeight = antwoord.scrollHeight + 'px';
+        btn.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* nieuw ingeladen elementen ook laten meedoen aan de scroll-reveal */
+  document.querySelectorAll('.reveal, .foto-reveal').forEach(el => observer.observe(el));
+}
+
+/* ---------- Header: achtergrond bij scrollen ---------- */
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('gescrolld', window.scrollY > 60);
+});
+
+/* ---------- Overlay-menu ---------- */
+const menuBtn = document.getElementById('menuBtn');
+const overlayMenu = document.getElementById('overlayMenu');
+const overlaySluit = document.getElementById('overlaySluit');
+menuBtn.addEventListener('click', () => overlayMenu.classList.add('open'));
+overlaySluit.addEventListener('click', () => overlayMenu.classList.remove('open'));
+overlayMenu.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => overlayMenu.classList.remove('open')));
+
+/* ---------- Hero-slider ---------- */
+const slides = document.querySelectorAll('.hero-slide');
+let slideIndex = 0;
+setInterval(() => {
+  slides[slideIndex].classList.remove('actief');
+  slideIndex = (slideIndex + 1) % slides.length;
+  slides[slideIndex].classList.add('actief');
+}, 5500);
+
+/* ---------- Scroll-reveal ---------- */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting){
+      entry.target.classList.add('in');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal, .foto-reveal').forEach(el => observer.observe(el));
+
+/* ---------- Jaartal ---------- */
+document.getElementById('jaar').textContent = new Date().getFullYear();
+
+/* ---------- Alles inladen ---------- */
+bouwPagina();
+</script>
+</body>
+</html>
